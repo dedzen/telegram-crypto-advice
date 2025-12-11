@@ -1,9 +1,9 @@
-import telebot
-from telebot import types
 import os
 from dotenv import load_dotenv
 import calc, get_price
 import handlers
+import telebot
+from telebot import types
 load_dotenv()
 
 bot = telebot.TeleBot(os.environ.get("TOKEN"), parse_mode=None) 

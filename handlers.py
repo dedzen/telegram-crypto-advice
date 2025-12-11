@@ -2,11 +2,17 @@ import telebot
 from telebot import types
 import get_price
 
-#Will be changed with actual text and images
-gallery_keys = {"1": 0, "2":1, "3":2, "4":3, "5":4, "6":5, "7":6, "8":7}
-gallery_text = {0: "Person 1", 1: "Person 2", 2: "Person 3", 3: "Person 4", 4: "Person 5", 5: "Person 6", 6: "Person 7", 7: "Person 8"}
-gallery_images = {0:"emoti.jpg", 1:"emoti.jpg", 2:"emoti.jpg", 3:"emoti.jpg", 4:"emoti.jpg", 5:"emoti.jpg", 6:"emoti.jpg", 7:"emoti.jpg"}
+gallery_keys = {"🗣 Дональд Трамп": 0, "🥷Сатосі Накамото":1, "🎖Віталік Бутерін":2, "🪙Джефф МакКелеб":3, '♠️Чанпень Чжао “CZ”🎗':4, "🦄Хайден Адамс":5, "☠️Анатолій Яковенко":6, "🏦Майкл Сейлор":7}
+gallery_text = {0: '🗣 Дональд Трамп\n"Заяви — і ринок реагує миттєво"\n[Біографія](https://google.com)',
+                1: '🥷Сатосі Накамото\n“Ікона цифрових активів”\n[Біографія](https://google.com)',
+                2: '🎖Віталік Бутерін\nСпівзасновник Ethereum й “мем серед криптанів”\n[Біографія](https://google.com)',
+                3: '🪙Джефф МакКелеб\n"XRP\(Ripple\) прорив 2025 року"\n[Біографія](https://google.com)',
+                4: '♠️Чанпень Чжао “CZ”🎗\n"Жовто\-чорна біржа"\n[Біографія](https://google.com)',
+                5: '🦄Хайден Адамс\n"Єдиноріг та Токен UNI"\n[Біографія](https://google.com)',
+                6: '☠️Анатолій Яковенко\n"Вбивця Ethereum"\n[Біографія](https://google.com)',
+                7: '🏦Майкл Сейлор\n"Накопичувач біткоїнів"\n[Біографія](https://google.com)'}
 
+gallery_images = {0:"gallery/1.jpg", 1:"gallery/2.jpg", 2:"gallery/3.jpg", 3:"gallery/4.jpg", 4:"gallery/5.jpg", 5:"gallery/6.jpg", 6:"gallery/7.jpg", 7:"gallery/8.jpg"}
 def exit_handler(call, bot):
     if call.data == "exit_text":
         markup = types.InlineKeyboardMarkup()
@@ -42,13 +48,13 @@ def scroll_handler(call, bot):
     btn_2 = types.InlineKeyboardButton("Повернутись назад", callback_data="exit_image")
     btn_1 = types.InlineKeyboardButton("⬅️", callback_data="left")
     markup.add(btn_1, btn_2, btn_3)
-    current = gallery_keys.get(call.message.caption.split()[-1])
+    current = gallery_keys.get(call.message.caption.split("\n")[0])
     if call.data=="right":
         nxt = (current+1)%8
     elif call.data=="left":
         nxt = (current-1)%8
     with open(gallery_images.get(nxt), 'rb') as photo_file:
-        bot.edit_message_media(media=types.InputMediaPhoto(photo_file, caption=gallery_text.get(nxt)), chat_id=call.message.chat.id, message_id=call.message.message_id, reply_markup=markup)
+        bot.edit_message_media(media=types.InputMediaPhoto(photo_file, caption=gallery_text.get(nxt), parse_mode="MarkdownV2"), chat_id=call.message.chat.id, message_id=call.message.message_id, reply_markup=markup)
 def main_handler(call, bot):
     if call.data == "history":
         markup = types.InlineKeyboardMarkup()
@@ -84,7 +90,7 @@ def main_handler(call, bot):
         btn_2 = types.InlineKeyboardButton("Повернутись назад", callback_data="exit_image")
         btn_1 = types.InlineKeyboardButton("⬅️", callback_data="left")
         markup.add(btn_1, btn_2, btn_3)
-        msg = bot.send_message(call.message.chat.id, " ",  reply_markup=None)
-        with open('emoti.jpg', 'rb') as photo_file:
-            bot.edit_message_media(media=types.InputMediaPhoto(photo_file, caption="Person 1"), chat_id=msg.chat.id, message_id=msg.message_id, reply_markup=markup)
+        msg = bot.send_message(call.message.chat.id, "-",  reply_markup=None)
+        with open('gallery/1.jpg', 'rb') as photo_file:
+            bot.edit_message_media(media=types.InputMediaPhoto(photo_file, caption='🗣 Дональд Трамп\n"Заяви — і ринок реагує миттєво"\n[Біографія](https://google.com)', parse_mode="MarkdownV2"), chat_id=msg.chat.id, message_id=msg.message_id, reply_markup=markup)
 
