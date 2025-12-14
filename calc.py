@@ -35,12 +35,12 @@ def calc(hours):
     cost_usd = electricity_cost(hours)
     profit_usd = revenue_usd - cost_usd
     res = ""
-    res += f"Hours of mining:            {hours}\n"
-    res += f"BTC price (USD):            ${btc_price:,.2f}\n"
-    res += f"BTC mined total:            {btc_earned_total:.10f} BTC\n"
-    res += f"Revenue:                    ${revenue_usd:.2f}\n"
-    res += f"Electricity cost:           ${cost_usd:.2f}\n"
+    res += f"Майнили годин:               {hours}\n"
+    res += f"Ціна біткоіну (USD):         ${btc_price:,.2f}\n"
+    res += f"Зароблено біткоіну:         {btc_earned_total:.10f} BTC\n"
+    res += f"Отримано:                         ${revenue_usd:.2f}\n"
+    res += f"Ціна електроенергії:        ${cost_usd:.2f}\n"
     res += f"---------------------------------------\n"
-    res += f"Net profit:                 ${profit_usd:.2f}\n"
+    res += f"Прибуток:                           ${profit_usd:.2f}\n"
     return res
 

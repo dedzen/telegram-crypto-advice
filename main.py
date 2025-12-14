@@ -8,6 +8,9 @@ load_dotenv()
 
 bot = telebot.TeleBot(os.environ.get("TOKEN"), parse_mode=None) 
 
+@bot.message_handler(commands=['info'])
+def send_info(message):
+    bot.send_message(message.chat.id, "Ви зможете дізнатись більше з нашого документу. Ось посилання на гітхаб репозиторій проекту: \n https://github.com/dedzen/telegram-crypto-advice")
 @bot.message_handler(commands=['start'])
 def send_welcome_inline(message):
     markup = types.InlineKeyboardMarkup()
@@ -21,12 +24,9 @@ def send_welcome_inline(message):
     markup.add(btn_1, btn_2, btn_3, btn_4, btn_5, btn_6, btn_7)
 
     bot.send_message(message.chat.id, "Оберіть про що хочете дізнатись😊", reply_markup=markup)
-
 @bot.message_handler(commands=['price'])
 def send_price(message):
     pass
-
-
 
 @bot.callback_query_handler(func=lambda call: True)
 def main_handler(call):
@@ -52,8 +52,5 @@ def calc_handler(msg):
         return
     bot.send_message(msg.chat.id, calc.calc(h), reply_markup=markup)
 
-
 bot.infinity_polling()
-
-
 
